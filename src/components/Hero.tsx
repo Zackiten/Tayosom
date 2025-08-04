@@ -44,10 +44,12 @@ const Hero = () => {
 
             {/* CTA Button */}
             <div className="flex justify-center lg:justify-start">
-              <button className="group bg-gradient-to-r from-[#06b6d4] to-[#3b82f6] text-white px-10 py-5 rounded-full font-bold text-lg hover:shadow-2xl hover:shadow-[#06b6d4]/25 hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-3 drop-shadow-lg">
-                <span>Start Your Journey</span>
-                <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" />
-              </button>
+              <a href="#contact">
+                <button className="group bg-gradient-to-r from-[#06b6d4] to-[#3b82f6] text-white px-10 py-5 rounded-full font-bold text-lg hover:shadow-2xl hover:shadow-[#06b6d4]/25 hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-3 drop-shadow-lg">
+                  <span>Start Your Journey</span>
+                  <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" />
+                </button>
+              </a>
             </div>
           </div>
 

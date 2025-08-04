@@ -51,8 +51,10 @@ const Header = () => {
               </a>
             ))}
             <button className="bg-[#00b2ca] text-white px-6 py-2 rounded-full font-medium hover:bg-[#1d4e89] transition-all duration-300 flex items-center space-x-2 group">
-              <span>Get Started</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+              <a href="#contact" className="flex items-center space-x-2">
+                <span>Get Started</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+              </a>
             </button>
           </nav>
 
@@ -84,8 +86,10 @@ const Header = () => {
                 </a>
               ))}
               <button className="w-full bg-[#00b2ca] text-white px-6 py-3 rounded-full font-medium hover:bg-[#1d4e89] transition-all duration-300 flex items-center justify-center space-x-2 group">
-                <span>Get Started</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+                <a href="#contact" className="flex items-center space-x-2" onClick={() => setIsMenuOpen(false)}>
+                  <span>Get Started</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+                </a>
               </button>
             </div>
           </div>

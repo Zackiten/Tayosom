@@ -1,44 +1,59 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: ''
-  });
+  const formRef = useRef<HTMLFormElement>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
+    setIsLoading(true);
+    setSubmitStatus('idle');
+
+    try {
+      // Replace these with your actual EmailJS credentials
+      const result = await emailjs.sendForm(
+        'service_ttsxxvm', // Replace with your EmailJS service ID
+        'template_zidohc1', // Replace with your EmailJS template ID
+        formRef.current!,
+        'K_3BaZh1HYJJIspcZ' // Replace with your EmailJS public key
+      );
+
+      console.log('Email sent successfully:', result.text);
+      setSubmitStatus('success');
+      
+      // Reset form
+      if (formRef.current) {
+        formRef.current.reset();
+      }
+      
+    } catch (error) {
+      console.error('Email sending failed:', error);
+      setSubmitStatus('error');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const contactInfo = [
     {
       icon: Mail,
       title: 'Email Us',
-      description: 'hello@tayosom.com',
+      description: 'tayosom10@gmail.com',
       color: 'bg-[#7dcfb6]'
     },
     {
       icon: Phone,
       title: 'Call Us',
-      description: '+1 (555) 123-4567',
+      description: '+252 619 128 844',
       color: 'bg-[#00b2ca]'
     },
     {
       icon: MapPin,
       title: 'Visit Us',
-      description: 'San Francisco, CA',
+      description: 'Taleex, Mogadishu',
       color: 'bg-[#1d4e89]'
     }
   ];
@@ -89,7 +104,20 @@ const Contact = () => {
 
           {/* Contact Form */}
           <div className="bg-gray-50 rounded-2xl p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Success/Error Messages */}
+            {submitStatus === 'success' && (
+              <div className="mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-xl">
+                Thank you! Your message has been sent successfully. We'll get back to you soon.
+              </div>
+            )}
+            
+            {submitStatus === 'error' && (
+              <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-xl">
+                Sorry! There was an error sending your message. Please try again or contact us directly.
+              </div>
+            )}
+
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-[#1d4e89] mb-2">
@@ -98,9 +126,7 @@ const Contact = () => {
                   <input
                     type="text"
                     id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
+                    name="user_name"
                     className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#00b2ca] focus:border-transparent transition-all duration-300"
                     required
                   />
@@ -113,9 +139,7 @@ const Contact = () => {
                   <input
                     type="email"
                     id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
+                    name="user_email"
                     className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#00b2ca] focus:border-transparent transition-all duration-300"
                     required
                   />
@@ -129,9 +153,7 @@ const Contact = () => {
                 <input
                   type="text"
                   id="company"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
+                  name="user_company"
                   className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#00b2ca] focus:border-transparent transition-all duration-300"
                 />
               </div>
@@ -144,8 +166,6 @@ const Contact = () => {
                   id="message"
                   name="message"
                   rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
                   className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#00b2ca] focus:border-transparent transition-all duration-300 resize-none"
                   placeholder="Tell us about your project..."
                   required
@@ -154,10 +174,24 @@ const Contact = () => {
 
               <button
                 type="submit"
-                className="w-full bg-[#00b2ca] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#1d4e89] transition-all duration-300 flex items-center justify-center space-x-2 group"
+                disabled={isLoading}
+                className={`w-full px-8 py-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center space-x-2 group ${
+                  isLoading 
+                    ? 'bg-gray-400 cursor-not-allowed' 
+                    : 'bg-[#00b2ca] hover:bg-[#1d4e89] text-white'
+                }`}
               >
-                <span>Send Message</span>
-                <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                {isLoading ? (
+                  <>
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <span>Sending...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Send Message</span>
+                    <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+                  </>
+                )}
               </button>
             </form>
           </div>
